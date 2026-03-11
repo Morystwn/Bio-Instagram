@@ -1,0 +1,813 @@
+﻿<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bio Instagram Hitam Putih + Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #fff;
+            color: #000;
+            line-height: 1.4;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1.8px solid #ccc;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .skill-animate {
+            animation: pulse 0.35s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        .avatar {
+            border-radius: 50%;
+            width: 96px;
+            height: 96px;
+            border: 2px solid #fff;
+            margin-right: 14px;
+            flex-shrink: 0;
+            object-fit: cover;
+            background: #222;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.35rem;
+            margin: 0;
+        }
+
+        .handle {
+            color: #ccc;
+            margin: 2px 0 8px;
+        }
+
+        p {
+            margin: 0 0 10px;
+        }
+
+        .links a {
+            display: inline-block;
+            color: #000;
+            text-decoration: none;
+            border: 1px solid #000;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 0.86rem;
+            margin: 2px 4px 4px 0;
+        }
+
+        .links a:hover {
+            background: rgba(0, 0, 0, .08);
+        }
+
+        .game-card h2 {
+            margin-top: 0;
+        }
+
+        .game-input {
+            display: block;
+            width: 100%;
+            margin: 8px 0 12px;
+            padding: 10px;
+            border: 1px solid #888;
+            border-radius: 8px;
+            background: #fff;
+            color: #000;
+        }
+
+        .btn {
+            border: 1px solid #000;
+            background: #fff;
+            color: #000;
+            border-radius: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .game-card .btn {
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .monster-status {
+            margin-bottom: 10px;
+        }
+
+        .dungeon-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+            margin: 10px 0;
+        }
+
+        .dungeon-cell {
+            width: 100%;
+            padding-bottom: 100%;
+            position: relative;
+            background: #eee;
+            border-radius: 5px;
+        }
+
+        .dungeon-cell span {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .dungeon-cell.player { background: #33a1fd; color: #fff; }
+        .dungeon-cell.enemy { background: #e03a3a; color: #fff; }
+        .dungeon-cell.treasure { background: #f5b700; color: #000; }
+
+        .hint {
+            color: #444;
+            min-height: 22px;
+        }
+
+        @media (max-width: 380px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .avatar {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <img src="img/reeee.jpeg" alt="Avatar" class="avatar" />
+                <div>
+                    <h1>Moreno Setiawan</h1>
+                    <div class="handle">@Morystwn</div>
+                </div>
+            </div>
+            <p>👋 Halo! Kenalin saya Moreno konten kreator digital. Saya suka coding, musik, dan podcast.</p>
+            <p> 🎖️ Indonesia |  Junior Coder & web developer</p>
+            <div class="links">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i> TikTok</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i> Facebook</a>
+            </div>
+        </div>
+
+        <div class="card" id="skillCard" style="cursor: pointer;">
+            <h2>Skill IT</h2>
+            <p>2 years coding, 10+ project, 100% passion.</p>
+            <p>Keahlian:</p>
+            <ul style="padding-left: 1.1rem; margin: 0;">
+                <li>HTML/CSS/JS (85%)</li>
+                <li>Laravel/PHP (75%)</li>
+                <li>Node.js/javascript (70%)</li>
+            </ul>
+            <p class="hint" style="margin-top:8px;">(Klik card ini untuk kuis programmer)</p>
+        </div>
+
+        <div class="card" id="quizCard" style="display: none;">
+            <h2>Kuis Proggramer</h2>
+            <p>Pilih jawaban benar:</p>
+            <p id="quizQuestion" class="hint">Apa output `console.log(typeof NaN);` ?</p>
+            <div style="margin-bottom: 10px;">
+                <button class="btn quizOption" data-answer="number">number</button>
+                <button class="btn quizOption" data-answer="NaN">NaN</button>
+                <button class="btn quizOption" data-answer="undefined">undefined</button>
+                <button class="btn quizOption" data-answer="object">object</button>
+            </div>
+            <div id="quizFeedback" class="hint"></div>
+            <button id="closeQuizBtn" class="btn">Tutup Kuis</button>
+        </div>
+
+        <div class="card game-card">
+            <h2>Mini Game: Tebak Angka!</h2>
+            <p>Tekan tombol mulai, tebak angka 1-20 dalam 5 percobaan.</p>
+            <div class="hint" id="resultText">Ayo mulai permainan!</div>
+            <input id="guessInput" class="game-input" type="number" min="1" max="20" step="1"
+                placeholder="Masukkan tebakan kamu" disabled />
+            <button id="checkBtn" class="btn" disabled>Periksa Tebakan</button>
+            <button id="startBtn" class="btn">Mulai Baru</button>
+            <div class="hint" id="attemptText"></div>
+        </div>
+
+        <div class="card game-card">
+            <h2>Mini Game: Tebak Kata</h2>
+            <p>Tebak kata berdasarkan petunjuk. Kamu punya 6 kesempatan.</p>
+            <div class="hint" id="wordHint">Petunjuk: Buah tropis berwarna kuning.</div>
+            <input id="wordInput" class="game-input" type="text" placeholder="Tebak kata" maxlength="20" />
+            <button id="sendWordBtn" class="btn">Kirim Tebakan</button>
+            <button id="resetWordBtn" class="btn">Mulai Ulang</button>
+            <div class="hint" id="wordResult">Tunggu tebakanmu...</div>
+            <div class="hint" id="wordAttempts"></div>
+        </div>
+
+        <div class="card game-card">
+            <h2>Mini Game: Serang Monster</h2>
+            <p>Setiap putaran monster baru muncul dengan HP acak, kamu bisa serang + bertahan.</p>
+            <div class="hint monster-status" id="monsterinfo">Tekan mulai untuk memulai pertarungan.</div>
+            <div class="hint monster-status" id="monsterHealth"></div>
+            <button id="attackBtn" class="btn" disabled>Serang Monster</button>
+            <button id="healBtn" class="btn" disabled>Sembuh (30% chance)</button>
+            <button id="resetMonsterBtn" class="btn">Mulai Monster Baru</button>
+            <div class="hint" id="battleResult"></div>
+            <div class="hint" id="playerStatus"></div>
+        </div>
+
+        <div class="card game-card" id="dungeonCard">
+            <h2>Mini Game: Dungeon Quest</h2>
+            <p>Penjelajahan dungeon: temukan harta, lawan musuh, atau menghindar.</p>
+            <div id="dungeonGrid" class="dungeon-grid"></div>
+            <div class="hint" id="dungeonStatus">Tekan Mulai Dungeon untuk memulai petualangan.</div>
+            <div class="hint" id="dungeonInventory">Inventory: -</div>
+            <button id="startDungeonBtn" class="btn">Mulai Dungeon</button>
+            <button id="exploreBtn" class="btn" disabled>Jelajahi Ruang</button>
+            <button id="fightBtn" class="btn" disabled>Lawaan Musuh</button>
+            <button id="fleeBtn" class="btn" disabled>Melarikan Diri</button>
+            <div class="hint" id="dungeonOutcome"></div>
+        </div>
+
+        <div class="card game-card" id="dinoCard">
+            <h2>Mini Game: Dinosaur Chrome Runner</h2>
+            <p>Tekan 'Tombol Start' lalu gunakan <b>panah atas</b> atau <b>spasi</b> untuk lompat.</p>
+            <div id="dinoArea" style="position:relative; background:#f4f4f4; border:1px solid #999; height:140px; overflow:hidden; margin:10px 0; border-radius:10px;">
+                <div id="dino" style="position:absolute; left:20px; bottom:20px; width:22px; height:22px; background:#000; border-radius:4px;"></div>
+                <div id="cactus" style="position:absolute; right:-20px; bottom:20px; width:14px; height:30px; background:#333;"></div>
+            </div>
+            <button id="startDinoBtn" class="btn">Start Dino</button>
+            <button id="jumpDinoBtn" class="btn" style="margin-left:8px;">Jump</button>
+            <div class="hint" id="dinoStatus">Skor: 0</div>
+        </div>
+
+        <footer style="text-align:center; font-size:0.85rem; color:#999; margin-top:10px;">Web bio Instagram hitam-putih
+            mobile friendly built by script.</footer>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const checkBtn = document.getElementById('checkBtn');
+        const guessInput = document.getElementById('guessInput');
+        const resultText = document.getElementById('resultText');
+        const attemptText = document.getElementById('attemptText');
+
+        let targetNumber = 0;
+        let attempts = 0;
+        const maxAttempts = 5;
+
+        function resetGame() {
+            targetNumber = Math.floor(Math.random() * 20) + 1;
+            attempts = 0;
+            guessInput.disabled = false;
+            checkBtn.disabled = false;
+            guessInput.value = '';
+            resultText.textContent = 'Game dimulai! Tebak angka 1 sampai 20.';
+            attemptText.textContent = `Percobaan: ${attempts} / ${maxAttempts}`;
+        }
+
+        function endGame(message, won = false) {
+            resultText.textContent = message;
+            guessInput.disabled = true;
+            checkBtn.disabled = true;
+            if (!won) {
+                resultText.textContent += ` Jawaban benar: ${targetNumber}.`;
+            }
+        }
+
+        startBtn.addEventListener('click', resetGame);
+
+        // Game Tebak Kata
+        const wordHint = document.getElementById('wordHint');
+        const wordInput = document.getElementById('wordInput');
+        const sendWordBtn = document.getElementById('sendWordBtn');
+        const resetWordBtn = document.getElementById('resetWordBtn');
+        const wordResult = document.getElementById('wordResult');
+        const wordAttempts = document.getElementById('wordAttempts');
+
+        const secretWord = 'pisang';
+        const maxWordGuesses = 6;
+        let wordTries = 0;
+
+        function updateWordStatus() {
+            wordAttempts.textContent = `Kesempatan: ${wordTries} / ${maxWordGuesses}`;
+        }
+
+        function resetWordGame() {
+            wordTries = 0;
+            wordInput.value = '';
+            wordInput.disabled = false;
+            sendWordBtn.disabled = false;
+            wordResult.textContent = 'Ayo tebak kata!';
+            updateWordStatus();
+        }
+
+        function endWordGame(message, won = false) {
+            wordResult.textContent = message;
+            wordInput.disabled = true;
+            sendWordBtn.disabled = true;
+            if (!won) {
+                wordResult.textContent += ` Jawaban: ${secretWord}.`;
+            }
+        }
+
+        sendWordBtn.addEventListener('click', () => {
+            const guess = wordInput.value.trim().toLowerCase();
+            if (!guess) {
+                wordResult.textContent = 'Masukkan kata terlebih dahulu.';
+                return;
+            }
+            wordTries += 1;
+            updateWordStatus();
+
+            if (guess === secretWord) {
+                endWordGame('Hebat! Tebakan kamu benar.', true);
+                return;
+            }
+
+            if (wordTries >= maxWordGuesses) {
+                endWordGame('Waktu habis! Coba lagi.');
+                return;
+            }
+
+            const sameLetters = [...new Set(guess)].filter((c) => secretWord.includes(c)).length;
+            wordResult.textContent = `Salah, huruf cocok: ${sameLetters}. Coba lagi.`;
+        });
+
+        resetWordBtn.addEventListener('click', resetWordGame);
+
+        // Kuis Skill IT (card klik)
+        const skillCard = document.getElementById('skillCard');
+        const quizCard = document.getElementById('quizCard');
+        const quizQuestionEl = document.getElementById('quizQuestion');
+        const quizFeedback = document.getElementById('quizFeedback');
+        const closeQuizBtn = document.getElementById('closeQuizBtn');
+        const quizOptions = document.querySelectorAll('.quizOption');
+
+        const quizQuestions = [
+            { q: 'Apa output `console.log(typeof NaN);` ?', options: ['number', 'NaN', 'undefined', 'object'], answer: 'number' },
+            { q: 'Apa keyword untuk mendeklarasikan variabel yang tidak bisa di-reassign?', options: ['let', 'var', 'const', 'static'], answer: 'const' },
+            { q: 'Metode array yang mengembalikan elemen baru berdasarkan fungsi callback:', options: ['filter', 'map', 'reduce', 'forEach'], answer: 'map' },
+            { q: 'Apa hasil `3 > 2 && 1 > 0` ?', options: ['true', 'false', 'undefined', 'NaN'], answer: 'true' },
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function renderQuizQuestion() {
+            const quiz = quizQuestions[currentQuizIndex];
+            quizQuestionEl.textContent = `(${currentQuizIndex + 1}/${quizQuestions.length}) ${quiz.q}`;
+            const shuffled = shuffle(quiz.options);
+            quizOptions.forEach((button, idx) => {
+                button.textContent = shuffled[idx];
+                button.dataset.answer = shuffled[idx];
+                button.disabled = false;
+            });
+            quizFeedback.textContent = '';
+        }
+
+        skillCard.addEventListener('click', () => {
+            skillCard.classList.add('skill-animate');
+            setTimeout(() => skillCard.classList.remove('skill-animate'), 360);
+            quizCard.style.display = quizCard.style.display === 'none' ? 'block' : 'none';
+            quizFeedback.textContent = '';
+            renderQuizQuestion();
+        });
+
+        closeQuizBtn.addEventListener('click', () => {
+            quizCard.style.display = 'none';
+        });
+
+        quizOptions.forEach(button => {
+            button.addEventListener('click', () => {
+                const selected = button.dataset.answer;
+                const correct = quizQuestions[currentQuizIndex].answer;
+
+                if (selected === correct) {
+                    quizScore += 1;
+                    quizFeedback.textContent = `Benar! Skor: ${quizScore}/${currentQuizIndex + 1}`;
+                } else {
+                    quizFeedback.textContent = `Salah. Jawaban benar: ${correct}. Skor: ${quizScore}/${currentQuizIndex + 1}`;
+                }
+
+                quizOptions.forEach((btn) => (btn.disabled = true));
+
+                setTimeout(() => {
+                    currentQuizIndex += 1;
+                    if (currentQuizIndex >= quizQuestions.length) {
+                        quizFeedback.textContent = `Selesai! Total skor: ${quizScore}/${quizQuestions.length}. Klik ulang untuk mulai lagi.`;
+                        currentQuizIndex = 0;
+                        quizScore = 0;
+                    } else {
+                        renderQuizQuestion();
+                    }
+                }, 1100);
+            });
+        });
+
+        // Game Monster Random (Tidak Statis)
+        const monsterInfo = document.getElementById('monsterinfo');
+        const monsterHealth = document.getElementById('monsterHealth');
+        const attackBtn = document.getElementById('attackBtn');
+        const healBtn = document.getElementById('healBtn');
+        const resetMonsterBtn = document.getElementById('resetMonsterBtn');
+        const battleResult = document.getElementById('battleResult');
+        const playerStatus = document.getElementById('playerStatus');
+
+        let currentMonsterHP = 0;
+        let playerHP = 100;
+
+        function updateMonsterUI() {
+            monsterHealth.textContent = `Monster HP: ${currentMonsterHP} | Player HP: ${playerHP}`;
+            playerStatus.textContent = playerHP <= 0 ? 'Kamu terkalahkan. Tekan Mulai Monster Baru.' : '';
+        }
+
+        function resetMonsterGame() {
+            currentMonsterHP = Math.floor(Math.random() * 50) + 40;
+            playerHP = 100;
+            attackBtn.disabled = false;
+            healBtn.disabled = false;
+            monsterInfo.textContent = 'Monster baru muncul! Siap bertarung.';
+            battleResult.textContent = '';
+            updateMonsterUI();
+        }
+
+        function endMonsterGame(message) {
+            battleResult.textContent = message;
+            attackBtn.disabled = true;
+            healBtn.disabled = true;
+        }
+
+        attackBtn.addEventListener('click', () => {
+            if (playerHP <= 0 || currentMonsterHP <= 0) return;
+            const playerDamage = Math.floor(Math.random() * 18) + 7;
+            currentMonsterHP = Math.max(0, currentMonsterHP - playerDamage);
+            const monsterDamage = Math.floor(Math.random() * 14) + 5;
+            playerHP = Math.max(0, playerHP - monsterDamage);
+            battleResult.textContent = `Kamu menyerang ${playerDamage} dmg, monster menyerang ${monsterDamage} dmg.`;
+            updateMonsterUI();
+
+            if (currentMonsterHP === 0) {
+                endMonsterGame('Kemenangan! Kamu kalahkan monster. Mulai ulang untuk monster baru.');
+                return;
+            }
+            if (playerHP === 0) {
+                endMonsterGame('Kalah. Kamu kehilangan semua HP. Mulai ulang.');
+                return;
+            }
+        });
+
+        healBtn.addEventListener('click', () => {
+            if (playerHP <= 0 || currentMonsterHP <= 0) return;
+            const healChance = Math.random();
+            if (healChance < 0.3) {
+                const heal = Math.floor(Math.random() * 20) + 8;
+                playerHP = Math.min(100, playerHP + heal);
+                battleResult.textContent = `Kamu sembuh ${heal} HP, lalu monster bergerak.`;
+            } else {
+                battleResult.textContent = 'Sembuh gagal, monster menyerang!';
+            }
+            const monsterDamage = Math.floor(Math.random() * 12) + 6;
+            playerHP = Math.max(0, playerHP - monsterDamage);
+            updateMonsterUI();
+
+            if (playerHP === 0) {
+                endMonsterGame('Kalah. Kamu kehilangan semua HP. Mulai ulang.');
+            }
+        });
+
+        resetMonsterBtn.addEventListener('click', resetMonsterGame);
+
+        // Dungeon Quest game
+        const dungeonGrid = document.getElementById('dungeonGrid');
+        const dungeonStatus = document.getElementById('dungeonStatus');
+        const dungeonInventory = document.getElementById('dungeonInventory');
+        const dungeonOutcome = document.getElementById('dungeonOutcome');
+        const startDungeonBtn = document.getElementById('startDungeonBtn');
+        const exploreBtn = document.getElementById('exploreBtn');
+        const fightBtn = document.getElementById('fightBtn');
+        const fleeBtn = document.getElementById('fleeBtn');
+
+        let dungeonHP = 100;
+        let dungeonGold = 0;
+        let dungeonFloor = 1;
+        let inFight = false;
+        let enemyHP = 0;
+        let map = [];
+        let playerPos = { x: 0, y: 0 };
+
+        function initDungeonMap() {
+            map = Array.from({ length: 5 }, () => Array(5).fill('empty'));
+            playerPos = { x: 0, y: 0 };
+            map[0][0] = 'player';
+            const treasureCount = 3;
+            for (let i = 0; i < treasureCount; i++) {
+                let tx, ty;
+                do {
+                    tx = Math.floor(Math.random() * 5);
+                    ty = Math.floor(Math.random() * 5);
+                } while (map[ty][tx] !== 'empty');
+                map[ty][tx] = 'treasure';
+            }
+        }
+
+        function renderDungeonMap() {
+            dungeonGrid.innerHTML = '';
+            for (let y = 0; y < 5; y++) {
+                for (let x = 0; x < 5; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'dungeon-cell';
+                    if (map[y][x] === 'player') {
+                        cell.classList.add('player');
+                        cell.innerHTML = '<span>🙂</span>';
+                    } else if (map[y][x] === 'enemy') {
+                        cell.classList.add('enemy');
+                        cell.innerHTML = '<span>👾</span>';
+                    } else if (map[y][x] === 'treasure') {
+                        cell.classList.add('treasure');
+                        cell.innerHTML = '<span>💰</span>';
+                    } else {
+                        cell.innerHTML = '<span></span>';
+                    }
+                    dungeonGrid.appendChild(cell);
+                }
+            }
+        }
+
+        function updateDungeonUI() {
+            dungeonStatus.textContent = `Floor ${dungeonFloor} | HP: ${dungeonHP} | Gold: ${dungeonGold}`;
+            dungeonInventory.textContent = `Inventory: ${inFight ? 'Tempur' : 'Aman'}`;
+            renderDungeonMap();
+        }
+
+        function setDungeonButtons(active) {
+            exploreBtn.disabled = !active;
+            fightBtn.disabled = !active;
+            fleeBtn.disabled = !active;
+        }
+
+        startDungeonBtn.addEventListener('click', () => {
+            dungeonHP = 100;
+            dungeonGold = 0;
+            dungeonFloor = 1;
+            inFight = false;
+            enemyHP = 0;
+            initDungeonMap();
+            updateDungeonUI();
+            dungeonOutcome.textContent = 'Dungeon dimulai! Tekan Jelajahi Ruang.';
+            setDungeonButtons(true);
+        });
+
+        exploreBtn.addEventListener('click', () => {
+            if (inFight) {
+                dungeonOutcome.textContent = 'Tidak bisa jelajah saat bertarung!';
+                return;
+            }
+            const direction = ['up', 'right', 'down', 'left'][Math.floor(Math.random() * 4)];
+            let nx = playerPos.x;
+            let ny = playerPos.y;
+            if (direction === 'up') ny = Math.max(0, ny - 1);
+            if (direction === 'down') ny = Math.min(4, ny + 1);
+            if (direction === 'left') nx = Math.max(0, nx - 1);
+            if (direction === 'right') nx = Math.min(4, nx + 1);
+
+            if (nx === playerPos.x && ny === playerPos.y) {
+                dungeonOutcome.textContent = 'Tidak bisa bergerak ke arah ini.';
+                return;
+            }
+
+            map[playerPos.y][playerPos.x] = 'empty';
+            playerPos = { x: nx, y: ny };
+
+            if (map[ny][nx] === 'treasure') {
+                const foundGold = Math.floor(Math.random() * 40) + 20;
+                dungeonGold += foundGold;
+                dungeonOutcome.textContent = `Kamu menemukan treasure! +${foundGold} gold.`;
+                map[ny][nx] = 'empty';
+            } else if (Math.random() < 0.5) {
+                inFight = true;
+                enemyHP = Math.floor(Math.random() * 40) + 20;
+                dungeonOutcome.textContent = `Musuh muncul di ruang baru! HP musuh ${enemyHP}.`;
+                map[ny][nx] = 'enemy';
+            } else {
+                dungeonOutcome.textContent = 'Ruang kosong, lanjutkan eksplorasi.';
+                map[ny][nx] = 'player';
+            }
+
+            if (!inFight) map[ny][nx] = 'player';
+            updateDungeonUI();
+
+            if (dungeonHP <= 0) {
+                dungeonOutcome.textContent = 'Kamu kalah, semoga mujur lain kali!';
+                setDungeonButtons(false);
+            }
+        });
+
+        fightBtn.addEventListener('click', () => {
+            if (!inFight) return;
+            const playerDmg = Math.floor(Math.random() * 20) + 5;
+            enemyHP = Math.max(0, enemyHP - playerDmg);
+            dungeonOutcome.textContent = `Serangan kamu ${playerDmg} dmg. `;
+            if (enemyHP <= 0) {
+                const reward = Math.floor(Math.random() * 50) + 20;
+                dungeonGold += reward;
+                dungeonOutcome.textContent += `Musuh kalah! Mendapat ${reward} gold.`;
+                dungeonFloor += 1;
+                inFight = false;
+                map[playerPos.y][playerPos.x] = 'player';
+                setDungeonButtons(true);
+            } else {
+                const enemyDmg = Math.floor(Math.random() * 18) + 5;
+                dungeonHP = Math.max(0, dungeonHP - enemyDmg);
+                dungeonOutcome.textContent += `Musuh menyerang ${enemyDmg} dmg.`;
+                if (dungeonHP <= 0) {
+                    dungeonOutcome.textContent = 'Kamu kalah dalam pertempuran.';
+                    setDungeonButtons(false);
+                }
+                map[playerPos.y][playerPos.x] = 'enemy';
+            }
+            updateDungeonUI();
+        });
+
+        fleeBtn.addEventListener('click', () => {
+            if (!inFight) return;
+            const fleeSuccess = Math.random() < 0.6;
+            if (fleeSuccess) {
+                dungeonOutcome.textContent = 'Berhasil kabur dari pertempuran!';
+                inFight = false;
+                map[playerPos.y][playerPos.x] = 'player';
+                setDungeonButtons(true);
+            } else {
+                const enemyDmg = Math.floor(Math.random() * 18) + 5;
+                dungeonHP = Math.max(0, dungeonHP - enemyDmg);
+                dungeonOutcome.textContent = `Gagal kabur. Diterjang musuh ${enemyDmg} dmg.`;
+                if (dungeonHP <= 0) {
+                    dungeonOutcome.textContent = 'Kamu kalah saat mencoba kabur.';
+                    setDungeonButtons(false);
+                }
+            }
+            updateDungeonUI();
+        });
+
+        resetGame();
+        resetWordGame();
+        resetMonsterGame();
+
+        // Dino Runner
+        const dino = document.getElementById('dino');
+        const cactus = document.getElementById('cactus');
+        const dinoStatus = document.getElementById('dinoStatus');
+        const startDinoBtn = document.getElementById('startDinoBtn');
+        const dinoArea = document.getElementById('dinoArea');
+
+        let dinoJump = false;
+        let dinoY = 20;
+        let dinoVelocity = 0;
+        let running = false;
+        let cactusX = 300;
+        let score = 0;
+        let dinoInterval = null;
+
+        function updateDinoPosition() {
+            if (!running) return;
+            if (dinoJump) {
+                dinoVelocity -= 1.5;
+                dinoY += dinoVelocity;
+                if (dinoY <= 20) {
+                    dinoY = 20;
+                    dinoJump = false;
+                    dinoVelocity = 0;
+                }
+                dino.style.bottom = dinoY + 'px';
+            }
+            cactusX -= 6;
+            if (cactusX < -30) {
+                cactusX = 300;
+                score += 1;
+            }
+            cactus.style.right = (dinoArea.offsetWidth - cactusX) + 'px';
+            dinoStatus.textContent = `Skor: ${score}`;
+
+            const dinoRect = dino.getBoundingClientRect();
+            const cactusRect = cactus.getBoundingClientRect();
+            if (dinoRect.right > cactusRect.left && dinoRect.left < cactusRect.right && dinoRect.bottom > cactusRect.top) {
+                running = false;
+                clearInterval(dinoInterval);
+                dinoStatus.textContent = `Game over! Skor akhir: ${score}. Tekan Start lagi.`;
+            }
+        }
+
+        function startDinoGame() {
+            running = true;
+            dinoY = 20;
+            dino.style.bottom = '20px';
+            cactusX = 300;
+            score = 0;
+            dinoStatus.textContent = 'Skor: 0';
+            dinoInterval = setInterval(updateDinoPosition, 30);
+        }
+
+        function jumpDino() {
+            if (!running) return;
+            if (!dinoJump) {
+                dinoJump = true;
+                dinoVelocity = 20;
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!running) return;
+            if (e.code === 'ArrowUp' || e.code === 'Space') {
+                e.preventDefault();
+                jumpDino();
+            }
+        });
+
+        const jumpDinoBtn = document.getElementById('jumpDinoBtn');
+        jumpDinoBtn.addEventListener('click', jumpDino);
+
+        startDinoBtn.addEventListener('click', () => {
+            if (dinoInterval) clearInterval(dinoInterval);
+            startDinoGame();
+        });
+
+        checkBtn.addEventListener('click', () => {
+            const guess = Number(guessInput.value);
+            if (!guess || guess < 1 || guess > 20) {
+                resultText.textContent = 'Tolong masukkan angka antara 1 dan 20.';
+                return;
+            }
+            attempts += 1;
+            attemptText.textContent = `Percobaan: ${attempts} / ${maxAttempts}`;
+
+            if (guess === targetNumber) {
+                endGame('Selamat! Tebakanmu benar 🎉', true);
+                return;
+            }
+            if (attempts >= maxAttempts) {
+                endGame('Ups, kamu kehabisan percobaan. Coba lagi.');
+                return;
+            }
+
+            resultText.textContent = guess < targetNumber ? 'Teruskan! Angka lebih tinggi.' : 'Naikkan sedikit, angka lebih rendah.';
+        });
+    </script>
+</body>
+
+</html>
